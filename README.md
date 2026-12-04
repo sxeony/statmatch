@@ -96,4 +96,4 @@ uvicorn main:app --port 8000
 
 - 서비스 안내 `/` · 구독 신청 `/apply` · 신청 현황 `/status` · 담당자(승인) `/admin`
 - 시연용이라 담당자 화면은 비밀번호 없이 열립니다. 실제 운영처럼 잠그려면 `ADMIN_PASSWORD` 환경변수를 설정하세요
-- Render: 이 저장소를 Blueprint로 연결하면 `render.yaml`대로 실행
+- Render: 이 저장소를 Blueprint로 연결하면 `render.yaml`대로 실행 (`ADMIN_PASSWORD`는 비워 두면 비밀번호 없이 열림)
