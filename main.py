@@ -12,9 +12,12 @@ from fastapi.templating import Jinja2Templates
 from report import make_report, packages, read_report
 
 BASE = Path(__file__).parent
-STORAGE = BASE / "storage"; STORAGE.mkdir(exist_ok=True)   # 웹에 공개되지 않는 폴더
-RESULT = BASE / "결과"                                       # 만든 통계표를 담당자가 바로 열어 볼 수 있게 한 벌 더 저장
-DB = BASE / "demo.db"
+# Vercel 같은 서버리스 환경은 코드 폴더에 쓸 수 없어서, 쓰는 파일(DB·생성 파일)은 /tmp 아래에 둠
+WORK = Path("/tmp/statmatch") if os.getenv("VERCEL") else BASE
+WORK.mkdir(parents=True, exist_ok=True)
+STORAGE = WORK / "storage"; STORAGE.mkdir(exist_ok=True)   # 웹에 공개되지 않는 폴더
+RESULT = WORK / "결과"                                       # 만든 통계표를 담당자가 바로 열어 볼 수 있게 한 벌 더 저장
+DB = WORK / "demo.db"
 ADMIN_PW = os.getenv("ADMIN_PASSWORD")   # 포트폴리오 시연용: 설정하지 않으면 담당자 화면을 비밀번호 없이 공개
 
 app = FastAPI(title="지자체 데이터 구독 - 시연")
