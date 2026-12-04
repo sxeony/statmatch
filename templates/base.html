@@ -64,9 +64,7 @@ table.f input:focus,table.f textarea:focus{outline:2px solid var(--p);outline-of
 <nav class="gnb"><div class="in"><a class="m on" href="/">데이터 구독 서비스</a><a class="m" href="/admin">담당자</a>
 <span class="ham" aria-label="전체메뉴"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="#333" stroke-width="2"><path d="M3 2h20M7 10h16M3 18h20"/></svg></span></div></nav>
 {% set sub = active in ('guide','apply','status') %}
-<div class="wrap in"><aside class="lnb"><h3>지역통계</h3><ul>
-<li><a href="/" class="{{ 'on' if sub }}">데이터 구독 서비스</a></li>
-<li><a href="/admin" class="{{ 'on' if active=='admin' }}">담당자(승인 관리)</a></li></ul></aside>
+<div class="wrap in">
 <main class="cont">
 <nav class="bc"><svg width="17" height="17" viewBox="0 0 24 24" fill="#222"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><a href="/">홈</a><span class="sep">&gt;</span><a href="/">지역통계</a><span class="sep">&gt;</span><a href="/">데이터 구독 서비스</a><span class="sep">&gt;</span><a href="">{% block crumb %}구독안내{% endblock %}</a></nav>
 <div class="ttl"><h1>{% block h1 %}데이터 구독 서비스{% endblock %}</h1><div class="ic">
