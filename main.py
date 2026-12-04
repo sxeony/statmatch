@@ -15,12 +15,12 @@ BASE = Path(__file__).parent
 STORAGE = BASE / "storage"; STORAGE.mkdir(exist_ok=True)   # 웹에 공개되지 않는 폴더
 RESULT = BASE / "결과"                                       # 만든 통계표를 담당자가 바로 열어 볼 수 있게 한 벌 더 저장
 DB = BASE / "demo.db"
-ADMIN_PW = os.getenv("ADMIN_PASSWORD")   # 기본값 없음: 설정 안 하면 담당자 화면이 잠김
+ADMIN_PW = os.getenv("ADMIN_PASSWORD")   # 포트폴리오 시연용: 설정하지 않으면 담당자 화면을 비밀번호 없이 공개
 
 app = FastAPI(title="지자체 데이터 구독 - 시연")
 tpl = Jinja2Templates(directory=str(BASE / "templates"))
 app.mount("/static", StaticFiles(directory=str(BASE / "static")), name="static")   # 화면용 정적 파일
-sec = HTTPBasic()
+sec = HTTPBasic(auto_error=False)
 
 def db():
     c = sqlite3.connect(DB); c.row_factory = sqlite3.Row; return c
@@ -36,8 +36,10 @@ def now(): return datetime.now().isoformat(timespec="seconds")
 def log(c, rid, ev, req): c.execute("INSERT INTO logs(request_id,at,event,ip) VALUES(?,?,?,?)",
                                     (rid, now(), ev, req.client.host if req.client else "-"))
 
-def admin(cred: HTTPBasicCredentials = Depends(sec)):
-    if not ADMIN_PW or not secrets.compare_digest(cred.password.encode(), ADMIN_PW.encode()):
+def admin(cred: HTTPBasicCredentials | None = Depends(sec)):
+    if not ADMIN_PW:
+        return
+    if not cred or not secrets.compare_digest(cred.password.encode(), ADMIN_PW.encode()):
         raise HTTPException(401, headers={"WWW-Authenticate": "Basic"})
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
