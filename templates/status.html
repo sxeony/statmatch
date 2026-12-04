@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% set active='status' %}{% block crumb %}신청현황조회{% endblock %}{% block body %}
+<h2>신청 현황 조회</h2>
+<form method="post" action="/status"><table class="t f"><tr><th>신청번호</th><td><input type="text" name="code" required></td></tr>
+<tr><th>이메일</th><td><input type="email" name="email" required></td></tr></table><div class="ctr" style="margin-top:16px"><button class="btn">조회</button></div></form>
+{% if msg %}<p class="warn" style="margin-top:20px">{{msg}}</p>{% endif %}
+{% if r %}<h3>조회 결과</h3><table class="t"><tr><th>기관</th><td>{{r.org}}</td><th>패키지</th><td>{{r.package}}</td></tr>
+<tr><th>신청일</th><td>{{r.created}}</td><th>상태</th><td><span class="tag {{r.status}}">{{r.status}}</span></td></tr></table>
+{% if r.status=='접수' %}<p class="warn">승인 대기 중입니다. 승인 전에는 자료를 내려받을 수 없습니다.</p>
+{% elif r.status=='승인' %}<p class="box">승인되었습니다. 아래 버튼으로 바로 다운로드할 수 있습니다.</p>
+<form method="post" action="/status/download"><input type="hidden" name="code" value="{{r.code}}"><input type="hidden" name="email" value="{{email}}">
+<div class="ctr"><button class="btn s">엑셀 다운로드</button></div></form>
+{% else %}<p class="warn">반려된 신청입니다. 담당자에게 문의해 주세요.</p>{% endif %}{% endif %}{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% set active='guide' %}{% block body %}
+<div class="notice"><span class="spk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9.5h3.5L13 5v14l-6.5-4.5H3z"/><path d="M16.5 8.5l2.5-1.5M16.5 12h3M16.5 15.5l2.5 1.5" stroke-linecap="round"/></svg></span><p style="margin:0">서비스 대상 지역인 전남광주통합특별시, 전북특별자치도, 제주특별자치도 내 기초지자체 및 관내연구원의 데이터 기반 정책 수립에 필요한 통계표를 구독형 서비스로 제공하는 공간입니다. 지자체 공무원이 아닌 일반이용자께서는 이용에 착오 없으시기 바랍니다.</p></div>
+<div class="panel"><h2>구독방법</h2><ol><li>아래 목록에서 분야별(사업체, 인구, 청년, 고용) 제공자료 확인</li><li>[구독신청] 탭에서 신청양식을 작성한 다음 &ldquo;신청하기&rdquo;</li><li>담당자 승인 후 [신청현황조회] 탭에서 신청번호·이메일 확인 후 다운로드</li></ol></div>
+<h3>이용 절차</h3>
+<div class="steps"><div class="st"><i>1</i><b>구독 신청</b><span>기관·패키지 입력</span></div><div class="st"><i>2</i><b>담당자 검토</b><span>신청 내용 확인</span></div>
+<div class="st"><i>3</i><b>승인·자료 생성</b><span>통계표 자동 작성</span></div><div class="st"><i>4</i><b>현황 조회</b><span>신청번호·이메일 입력</span></div>
+<div class="st"><i>5</i><b>자료 다운로드</b><span>본인 확인 후 제공</span></div></div>
+<h3>구독 패키지</h3>
+<table class="t"><tr><th>패키지</th><th>제공 내용</th><th>통계표</th></tr>
+{% for k,v in info.items() %}<tr><td><b>{{k}}</b></td><td>{{v}}</td><td>{{ sheets[k]|length }}종</td></tr>{% endfor %}</table>
+<h3>안내 사항</h3>
+<ul><li>승인 전에는 자료를 내려받을 수 없습니다.</li>
+<li>신청 시 입력한 이메일로만 본인 확인이 가능합니다.</li></ul>
+<div class="ctr"><a class="btn" href="/apply">구독 신청하기</a> <a class="btn g" href="/status">신청 현황 조회</a></div>{% endblock %}

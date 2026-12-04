@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% set active='apply' %}{% block crumb %}구독신청{% endblock %}{% block body %}
+<h2>구독 신청서 작성</h2>
+<form method="post" action="/apply" onsubmit="if(!this.querySelector('input[name=package]:checked')){alert('구독 패키지를 하나 이상 선택해 주세요.');return false}"><table class="t f">
+<tr><th>기관(지자체)명<span class="req">*</span></th><td><input type="text" name="org" required placeholder="예: 전주시"></td></tr>
+<tr><th>구독 패키지<span class="req">*</span><br><small style="font-weight:400;color:#6b7686">여러 개 선택 가능</small></th><td><div class="pk">{% for k,v in info.items() %}<label><input type="checkbox" name="package" value="{{k}}"><b>{{k}}</b> 패키지<small>{{v}}</small></label>{% endfor %}</div></td></tr>
+<tr><th>활용 목적<span class="req">*</span></th><td><textarea name="purpose" rows="3" required placeholder="자료를 어떤 용도로 사용하실 계획인지 적어 주세요."></textarea></td></tr>
+<tr><th>수신 이메일<span class="req">*</span></th><td><input type="email" name="email" required placeholder="name@example.go.kr"><br><small style="color:#6b7686">신청 현황 조회와 다운로드 본인 확인에 사용됩니다.</small></td></tr>
+<tr><th>개인정보 수집·이용</th><td><label><input type="checkbox" required> 신청 처리를 위한 개인정보(이메일) 수집·이용에 동의합니다.</label></td></tr></table>
+<div class="ctr"><button class="btn">신청하기</button> <a class="btn g" href="/">취소</a></div></form>{% endblock %}

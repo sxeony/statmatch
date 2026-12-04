@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+demo.db
+storage/*
+!storage/.gitkeep
+.env
+~$*
+
+내부망용/
+결과/
+신청서.xlsx
+data_백업/

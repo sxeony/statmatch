@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% set active='apply' %}{% block crumb %}구독신청{% endblock %}{% block body %}
+<h2>신청이 접수되었습니다</h2><p>담당자 확인 후 승인되면 신청 현황 조회에서 신청번호와 이메일로 자료를 내려받을 수 있습니다.</p>
+<div class="box">신청번호 : <b style="font-size:22px;color:var(--p)">{{code}}</b>
+※ 신청 현황 조회 시 필요하니 보관해 주세요.</div>
+<div class="ctr"><a class="btn" href="/status">신청 현황 조회</a> <a class="btn g" href="/">처음으로</a></div>{% endblock %}

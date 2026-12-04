@@ -1,0 +1,78 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}데이터 구독 서비스{% endblock %} (시연)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--p:#1d4fa3;--pd:#0f2f6b;--pl:#eef3fb;--line:#dcdfe5;--tx:#111;--mu:#666e7a;--bg:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--tx);background:#fff;font-size:16px;line-height:1.65;letter-spacing:-.2px}
+a{color:inherit;text-decoration:none}svg{display:block}
+.in{max-width:1600px;margin:0 auto;padding:0 80px}
+.gov{background:#f2f4f7;font-size:12px;color:#555}.gov .in{padding-top:5px;padding-bottom:5px;display:flex;justify-content:space-between}
+/* 헤더 */
+.hd .in{display:flex;align-items:center;justify-content:space-between;gap:30px;height:98px}
+.logo{display:flex;align-items:center;gap:14px;flex:none}.emb{height:60px;width:auto;flex:none;display:block}
+.logo small{display:block;font-size:18px;color:#333;line-height:1.25;font-weight:500}.logo b{display:block;font-size:26px;color:#111;font-weight:600;line-height:1.3;letter-spacing:-.6px}
+.sch{flex:0 1 680px;display:flex;align-items:center;background:var(--bg);border-radius:30px;height:54px;padding:0 6px 0 26px}
+.sch select{border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;width:150px;color:#222;outline:0;cursor:pointer}
+.sch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;outline:0;padding:0 14px;min-width:0}.sch input::placeholder{color:#888}
+.sch button{width:42px;height:42px;border-radius:50%;border:0;background:var(--pd);display:grid;place-items:center;cursor:pointer}
+.sns{display:flex;gap:8px;flex:none}.sns a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+/* 메뉴 */
+.gnb{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.gnb .in{display:flex;align-items:center;height:62px}
+.gnb a.m{flex:1;text-align:center;font-size:20px;font-weight:700;height:62px;line-height:62px;position:relative;color:#111}
+.gnb a.m:hover,.gnb a.m.on{color:var(--pd)}.gnb a.m.on:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:46px;height:4px;background:var(--pd)}
+.gnb .ham{flex:none;padding:0 0 0 20px;cursor:pointer}
+/* 본문 */
+.wrap{display:flex;gap:55px;padding-top:36px;padding-bottom:80px;align-items:flex-start}
+.lnb{width:290px;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lnb h3{margin:0;height:122px;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:700;letter-spacing:-1px;
+ background:linear-gradient(115deg,rgba(255,255,255,0) 52%,rgba(255,255,255,.12) 52%,rgba(255,255,255,.04) 75%,rgba(255,255,255,0) 75%),radial-gradient(circle at 15% 120%,#3561b3 0,#1a3f86 45%,#0f2f6b 100%)}
+.lnb ul{list-style:none;margin:0;padding:0}.lnb li a{display:block;padding:18px 24px;border-top:1px solid var(--line);font-size:19px;font-weight:500;color:#222}
+.lnb li:first-child a{border-top:0}.lnb li a:hover{background:var(--bg)}.lnb li a.on{color:var(--p);font-weight:600}
+.cont{flex:1;min-width:0}
+.bc{display:flex;align-items:center;gap:6px;font-size:16px;color:#222;margin:2px 0 30px;flex-wrap:wrap}.bc a{text-decoration:underline;text-underline-offset:4px}.bc .sep{margin:0 8px;color:#333}
+.ttl{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #999;padding-bottom:18px}
+.ttl h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-1px}
+.ttl .ic{display:flex;gap:10px}.ttl .ic span{width:44px;height:44px;border-radius:50%;background:#eceef1;display:grid;place-items:center;cursor:pointer}
+.tabs{display:flex;margin-top:36px}.tabs a{flex:1;text-align:center;padding:9px 0;background:#f0f1f3;font-size:19px;color:#333;border:2px solid #f0f1f3}
+.tabs a.on{background:#fff;border-color:var(--p);color:var(--p)}
+.body{margin-top:44px}
+.cont h2{margin:0 0 14px;font-size:19px;font-weight:700}.cont h3{font-size:19px;margin:34px 0 12px;font-weight:700}
+.notice{display:flex;gap:22px;align-items:center;background:#f7f7f8;border:1px solid #e4e6ea;padding:28px 30px;margin-bottom:34px;font-size:17px;line-height:1.75}
+.notice .spk{width:50px;height:50px;border-radius:50%;background:#fff;flex:none;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.panel{border:1px solid var(--line);padding:32px 34px}
+.panel ol{margin:0;padding-left:22px}.panel li{margin:6px 0;font-size:17px}
+/* 요소 */
+.steps{display:flex;gap:10px;margin:8px 0 6px}.st{flex:1;border:1px solid var(--line);border-radius:8px;padding:16px 10px;text-align:center;background:#fafbfc}.st i{display:block;font-style:normal;width:30px;height:30px;line-height:30px;margin:0 auto 8px;border-radius:50%;background:var(--pd);color:#fff;font-weight:700}.st b{display:block;font-size:15px}.st span{font-size:13px;color:var(--mu)}
+table.t{width:100%;border-collapse:collapse;border-top:2px solid #222;font-size:15px}table.t th,table.t td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left}table.t th{background:#f7f8fa;white-space:nowrap;font-weight:600}
+table.f th{width:190px;vertical-align:top}table.f input[type=text],table.f input[type=email],table.f textarea{width:100%;padding:11px 12px;border:1px solid #c5cad3;border-radius:4px;font:inherit}
+table.f input:focus,table.f textarea:focus{outline:2px solid var(--p);outline-offset:-1px}
+.req{color:#d33;margin-left:3px}.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk label{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer}.pk input{margin-right:6px}.pk small{display:block;color:var(--mu);margin:3px 0 0 22px}.pk label:has(input:checked){border-color:var(--p);background:var(--pl)}
+.btn{display:inline-block;background:var(--pd);color:#fff;border:0;padding:13px 34px;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}.btn:hover{background:var(--p)}.btn.g{background:#fff;color:#222;border:1px solid #999}.btn.g:hover{background:var(--bg)}.btn.s{padding:6px 14px;font-size:14px;background:#2e7d32}.btn.r{padding:6px 14px;font-size:14px;background:#b23b3b}.btn.sm{padding:6px 14px;font-size:14px}
+.ctr{text-align:center;margin-top:30px}.tag{padding:2px 10px;border-radius:12px;font-size:13px;color:#fff;font-weight:600}.접수{background:#7b8794}.승인{background:#2e7d32}.반려{background:#b23b3b}
+.box{background:var(--pl);border:1px solid #cfdcf0;padding:18px 20px;white-space:pre-wrap;word-break:break-all}.warn{background:#fff6e5;border:1px solid #f0c987;padding:13px 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}.cd{border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}.cd b{font-size:28px;color:var(--pd);display:block}
+.ft{background:#2b3140;color:#aab2c0;font-size:14px;padding:28px 0}.ft b{color:#fff}.ft p{margin:4px 0}
+@media(max-width:1100px){.in{padding:0 24px}.sns{display:none}.gnb a.m{font-size:16px}.lnb{width:230px}.wrap{gap:30px}}
+@media(max-width:800px){.hd .in{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}.sch{flex:1 1 100%;order:3}.gnb .in{overflow-x:auto}.gnb a.m{flex:none;padding:0 14px;font-size:15px}
+ .wrap{flex-direction:column}.lnb{width:100%}.lnb h3{height:80px;font-size:24px}.ttl h1{font-size:26px}.tabs a{font-size:15px}.steps{flex-wrap:wrap}.st{flex:1 1 40%}.pk,.cards{grid-template-columns:1fr}}
+</style></head><body>
+<header class="hd"><div class="in">
+<a class="logo" href="/"><span><small>지자체 통계표 자동 작성</small><b>데이터 구독 서비스 (시연)</b></span></a>
+<form class="sch" onsubmit="return false"><select><option>통합검색</option><option>통계표</option><option>게시판</option></select>
+<input type="search" placeholder="검색어를 입력해 주세요"><button type="submit" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+</div></header>
+<nav class="gnb"><div class="in"><a class="m on" href="/">데이터 구독 서비스</a><a class="m" href="/admin">담당자</a>
+<span class="ham" aria-label="전체메뉴"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="#333" stroke-width="2"><path d="M3 2h20M7 10h16M3 18h20"/></svg></span></div></nav>
+{% set sub = active in ('guide','apply','status') %}
+<div class="wrap in"><aside class="lnb"><h3>지역통계</h3><ul>
+<li><a href="/" class="{{ 'on' if sub }}">데이터 구독 서비스</a></li>
+<li><a href="/admin" class="{{ 'on' if active=='admin' }}">담당자(승인 관리)</a></li></ul></aside>
+<main class="cont">
+<nav class="bc"><svg width="17" height="17" viewBox="0 0 24 24" fill="#222"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><a href="/">홈</a><span class="sep">&gt;</span><a href="/">지역통계</a><span class="sep">&gt;</span><a href="/">데이터 구독 서비스</a><span class="sep">&gt;</span><a href="">{% block crumb %}구독안내{% endblock %}</a></nav>
+<div class="ttl"><h1>{% block h1 %}데이터 구독 서비스{% endblock %}</h1><div class="ic">
+<span title="첨부"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"><path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></span>
+<span title="인쇄"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><path d="M7 9V3h10v6M5 9h14a2 2 0 0 1 2 2v6h-4M7 17H3v-6a2 2 0 0 1 2-2"/><rect x="7" y="14" width="10" height="7"/></svg></span></div></div>
+{% if sub %}<div class="tabs"><a href="/" class="{{ 'on' if active=='guide' }}">구독안내</a><a href="/apply" class="{{ 'on' if active=='apply' }}">구독신청</a><a href="/status" class="{{ 'on' if active=='status' }}">신청현황조회</a></div>{% endif %}
+<div class="body">{% block body %}{% endblock %}</div></main></div>
+<footer class="ft"><div class="in"><p><b>데이터 구독 서비스 (시연용)</b></p><p>본 페이지는 통계표 작성 자동화를 보여 주기 위한 개인 포트폴리오 시연용으로, 실제 기관 누리집이 아닙니다.</p></div></footer>
+</body></html>
