@@ -1,5 +1,7 @@
 <h1 align="center">통계표 자동 매칭 시스템</h1>
 
+<p align="center"><a href="https://statmatch-black.vercel.app">🔗 시연 사이트 바로가기</a> · <a href="https://statmatch-black.vercel.app/admin">담당자 화면</a></p>
+
 <br>
 
 ## 📌 소개
@@ -59,7 +61,7 @@
 
 ## 🔄 시연 흐름
 
-1. `/apply`에서 신청 → 신청번호 발급 (예: 기관명 `나주시`, 패키지 `고용`)
+1. [시연 사이트](https://statmatch-black.vercel.app)의 `/apply`에서 신청 → 신청번호 발급 (예: 기관명 `나주시`, 패키지 `고용`)
 2. `/status`에서 조회 → "승인 대기" (이 상태에선 다운로드 불가)
 3. `/admin`에서 승인 → 엑셀 자동 생성 → 점검 화면
 4. `/status`에서 신청번호·이메일로 조회 → 다운로드 (신청자 파일에는 담당자 점검용 시트가 빠짐)
