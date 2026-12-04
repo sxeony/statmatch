@@ -2,7 +2,7 @@
 <h2>신청 목록</h2>
 <div class="cards"><div class="cd"><b>{{cnt['접수']}}</b>접수(승인 대기)</div><div class="cd"><b>{{cnt['승인']}}</b>승인</div><div class="cd"><b>{{cnt['반려']}}</b>반려</div></div>
 <table class="t"><tr><th>신청번호</th><th>기관</th><th>패키지</th><th>활용 목적</th><th>이메일</th><th>상태</th><th>처리</th></tr>
-{% for r in rows %}<tr><td>{{r.code}}</td><td>{{r.org}}</td><td>{{r.package}}</td><td>{{r.purpose}}</td><td>{{r.email}}</td><td><span class="tag {{r.status}}">{{r.status}}</span></td>
+{% for r in rows %}<tr><td>{{r.code}}</td><td style="white-space:nowrap">{{r.org}}</td><td style="white-space:nowrap">{{r.package}}</td><td>{{r.purpose}}</td><td>{{r.email}}</td><td><span class="tag {{r.status}}">{{r.status}}</span></td>
 <td style="white-space:nowrap">{% if r.status=='접수' %}<form method="post" action="/admin/{{r.id}}/approve" style="display:inline"><button class="btn s">승인</button></form>
 <form method="post" action="/admin/{{r.id}}/reject" style="display:inline"><button class="btn r">반려</button></form>{% elif r.status=='승인' %}<a class="btn sm" href="/admin/{{r.id}}/check">점검</a> <a class="btn g sm" href="/admin/{{r.id}}/download">다운로드</a>
 <form method="post" action="/admin/{{r.id}}/regenerate" style="display:inline"><button class="btn g sm" title="data/ 폴더의 틀·KOSIS 파일을 기준으로 통계표를 다시 생성합니다">재생성</button></form>{% endif %}</td></tr>
