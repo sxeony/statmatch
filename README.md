@@ -1,23 +1,8 @@
-<br>
-
-<h1 align="center">📊 통계표 자동 매칭 시스템</h1>
-
-<p align="center">
-  지자체가 신청한 통계표를, 원자료 엑셀에서 맞는 표와 칸을 찾아 <b>자동으로 채워 주는</b> 데이터 구독 서비스
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/openpyxl-217346?logo=microsoftexcel&logoColor=white" />
-  <img src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black" />
-</p>
+<h1 align="center">통계표 자동 매칭 시스템</h1>
 
 <br>
 
-## 🌻 소개
+## 📌 소개
 
 담당자가 원자료 파일을 하나씩 열어 통계표 양식에 복사·붙여넣기 하던 작업을
 **신청 → 승인 → 자동 생성 → 점검 → 다운로드** 흐름으로 바꿨습니다.
@@ -38,11 +23,9 @@
 
 ## 📱 화면
 
-| 구독 신청 | 신청 현황 조회 |
+| 신청 관리 (생성 · 재생성 · 점검) | 생성 결과 점검 |
 |:--:|:--:|
-| <img src="docs/images/apply.png" width="400" /> | <img src="docs/images/status.png" width="400" /> |
-| **담당자 승인 관리** | **승인 후 점검 화면** |
-| <img src="docs/images/admin.png" width="400" /> | <img src="docs/images/check.png" width="400" /> |
+| <img src="docs/images/admin.png" width="420" /> | <img src="docs/images/check.png" width="420" /> |
 
 ## 🔑 주요 기능
 
