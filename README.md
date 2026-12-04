@@ -23,9 +23,11 @@
 
 ## 📱 화면
 
-| 신청 관리 (생성 · 재생성 · 점검) | 생성 결과 점검 |
-|:--:|:--:|
-| <img src="docs/images/admin.png" width="420" /> | <img src="docs/images/check.png" width="420" /> |
+### 신청 관리 (생성 · 재생성 · 점검)
+<img src="docs/images/admin.png" width="100%" />
+
+### 생성 결과 점검
+<img src="docs/images/check.png" width="100%" />
 
 ## 🔑 주요 기능
 
