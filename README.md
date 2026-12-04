@@ -29,8 +29,8 @@
     <th align="center">생성 결과 점검</th>
   </tr>
   <tr>
-    <td valign="top"><img src="docs/images/admin.png" width="400" /></td>
-    <td valign="top"><img src="docs/images/check.png" width="400" /></td>
+    <td valign="top" width="50%"><img src="docs/images/admin.png" width="400" /></td>
+    <td valign="top" width="50%"><img src="docs/images/check.png" width="400" /></td>
   </tr>
 </table>
 
