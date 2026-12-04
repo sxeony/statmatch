@@ -677,6 +677,7 @@ def read_report(path):
                 elif t.startswith("[확인 필요]"):
                     warnings.append(t.replace("[확인 필요] ", ""))
         matches = []
+        legacy = "매칭내역" not in wb.sheetnames   # 점검 기능 이전 버전으로 만든 파일
         if "매칭내역" in wb.sheetnames:
             matches = [tuple(r) for r in wb["매칭내역"].iter_rows(min_row=2, values_only=True) if r[0]]
         counts = {}
@@ -687,5 +688,5 @@ def read_report(path):
         by_sheet = {}
         for m in matches:
             by_sheet.setdefault(m[0], []).append(m)
-        out.append(dict(name=name, fills=fills, warnings=warnings, check=check, counts=counts, matches=by_sheet))
+        out.append(dict(name=name, fills=fills, warnings=warnings, check=check, counts=counts, matches=by_sheet, legacy=legacy))
     return out

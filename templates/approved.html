@@ -16,7 +16,7 @@ details.mt table{border-top:1px solid var(--line);font-size:14px}details.mt tr.n
 <tr><th>패키지</th><td>{{r.package}}</td><th>상태</th><td><span class="tag 승인">승인</span></td></tr>
 <tr><th>생성 결과</th><td colspan="3">{{how}}</td></tr></table>
 
-{% if parts and not parts[0].matches %}<p class="warn" style="margin-top:16px"><b>이 파일은 점검 기능이 들어가기 전 버전으로 만들어져 매칭 내역·원자료 대조가 없습니다.</b> 아래 <b>재생성</b>을 누르면 최신 기능으로 다시 만들어집니다.</p>{% endif %}
+{% if parts and parts[0].legacy %}<p class="warn" style="margin-top:16px"><b>이 파일은 점검 기능이 들어가기 전 버전으로 만들어져 매칭 내역·원자료 대조가 없습니다.</b> 아래 <b>재생성</b>을 누르면 최신 기능으로 다시 만들어집니다.</p>{% endif %}
 {% for p in parts %}
 <div class="{{ 'part' if parts|length > 1 else '' }}">
 {% if parts|length > 1 %}<h3>{{p.name}}</h3>{% endif %}
